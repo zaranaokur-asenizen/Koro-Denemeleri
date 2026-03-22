@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THM Koro Çalışma Takip</title>
+    <!-- İkonlar için FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Fontlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canlı Renkli Glassmorphism Arkaplan Bileşenleri -->
+    <div class="glass-bg">
+        <!-- Enerjik neon renkli arka plan yuvarlakları (Blob'lar) -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        
+        <!-- Flue (Bulanık) Enstrüman İkonları -->
+        <i class="fas fa-music flue-icon" style="top: 10%; left: 10%; font-size: 15vw; transform: rotate(-20deg);"></i>
+        <i class="fas fa-guitar flue-icon" style="top: 40%; right: -5%; font-size: 30vw; transform: rotate(-35deg);"></i> <!-- Bağlama / Cümbüş -->
+        <i class="fas fa-drum flue-icon" style="bottom: 5%; left: 0%; font-size: 25vw; transform: rotate(15deg);"></i> <!-- Ritim saz -->
+        <i class="fas fa-music flue-icon" style="bottom: 15%; right: 10%; font-size: 12vw; transform: rotate(25deg);"></i>
+    </div>
+
+    <!-- Başkan Girişi (Artık sağ üst köşede açıklamalardan uzak) -->
+    <div class="admin-top-bar" id="admin-top-bar">
+        <button id="btn-admin-login" class="btn btn-outline-glass" style="backdrop-filter: blur(10px);"><i class="fas fa-lock"></i> Başkan Girişi</button>
+        <button id="btn-admin-logout" class="btn btn-danger" style="display:none; backdrop-filter: blur(10px);"><i class="fas fa-unlock"></i> Çıkış Yap</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <i class="fas fa-microphone-alt logo-icon"></i>
+                <h1>THM Koro Çalışma Takibi</h1>
+                <p>Korist Eser Deneme ve Repertuar Tablosu</p>
+            </div>
+        </header>
+
+        <!-- Üst Paneller: Kayıt Ekleme ve Filtreleme -->
+        <div class="control-panels">
+            <!-- 1. Yeni Kayıt Ekleme SADECE BAŞKAN GÖREBİLİR -->
+            <div class="panel add-panel" id="admin-add-panel" style="display: none;">
+                <h2><i class="fas fa-plus-circle"></i> Yeni Eser Denemesi Ekle</h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2">
+                        <label>Korist Seç</label>
+                        <div class="input-group">
+                            <select id="chorister-select">
+                                <option value="">-- Korist Seç --</option>
+                            </select>
+                            <button id="btn-new-chorister" class="btn btn-outline" title="Yeni Korist Ekle"><i class="fas fa-user-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="flex:3">
+                        <label>Denenen Eser İsmi</label>
+                        <!-- Otomatik büyük harfe dönecek -->
+                        <input type="text" id="record-song" placeholder="Eser Adı Giriniz (Örn: KAŞLARIN KARASINA)" autocomplete="off">
+                    </div>
+                    <div class="form-group" style="flex:1.5">
+                        <label>Tarih</label>
+                        <input type="date" id="record-date">
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:flex-end;">
+                        <button id="btn-add-record" class="btn btn-primary"><i class="fas fa-save"></i> Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Arama ve Filtreleme -->
+            <div class="panel filter-panel">
+                <h2><i class="fas fa-search"></i> Listede Arama & Filtreleme</h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2">
+                        <label>Korist Adı veya Eser Adı</label>
+                        <input type="text" id="filter-text" placeholder="Kelime ile ara... (Otomatik BÜYÜK Harf)" autocomplete="off">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label>Tarih Başlangıç</label>
+                        <input type="date" id="filter-date-start">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label>Tarih Bitiş</label>
+                        <input type="date" id="filter-date-end">
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:flex-end; gap:8px;">
+                        <button id="btn-search" class="btn btn-success" title="Filtreyi Uygula"><i class="fas fa-filter"></i> Uygula</button>
+                        <button id="btn-clear-search" class="btn btn-danger" title="Filtreyi Temizle"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dışa Aktar / Çıktı Butonları -->
+        <div class="export-actions">
+            <button id="btn-excel" class="btn btn-excel"><i class="fas fa-file-excel"></i> Excel (CSV) İndir</button>
+            <button id="btn-print" class="btn btn-print"><i class="fas fa-print"></i> Yazdır</button>
+        </div>
+
+        <!-- Veri Tablosu (Kolon A B C D) -->
+        <div class="table-container">
+            <table class="koro-table" id="koro-table">
+                <thead>
+                    <tr>
+                        <th width="25%">Korist İsmi</th>
+                        <th width="40%">Denenen Eser</th>
+                        <th width="15%">Tarih</th>
+                        <th width="20%" id="col-actions-th">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Javascript ile satırlar buraya doldurulacak (Rowspan dahil) -->
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>Tasarlayan ve Geliştiren <span class="brand">by Asenizen @kur</span></p>
+        </footer>
+    </div>
+
+    <!-- Modallar -->
+    <!-- Korist Ekleme Modalı -->
+    <div class="modal-overlay" id="chorister-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-chorister-modal"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user"></i> Sisteme Korist Ekle</h2>
+            <div class="form-group">
+                <label>Adı Soyadı</label>
+                <input type="text" id="new-chorister-name" placeholder="Örn: AHMET OKUR">
+            </div>
+            <button class="btn btn-block btn-primary" id="save-chorister-btn">Koristi Kaydet</button>
+        </div>
+    </div>
+
+    <!-- Kayıt Güncelleme Modalı -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-edit-modal"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-edit"></i> Deneme Kaydını Güncelle</h2>
+            <input type="hidden" id="edit-record-id">
+            <div class="form-group">
+                <label>Korist</label>
+                <select id="edit-chorister-select" style="width: 100%; appearance: auto;"></select>
+            </div>
+            <div class="form-group">
+                <label>Eser İsmi</label>
+                <input type="text" id="edit-song-name">
+            </div>
+            <div class="form-group">
+                <label>Tarih</label>
+                <input type="date" id="edit-song-date">
+            </div>
+            <button class="btn btn-block btn-success" id="update-record-btn"><i class="fas fa-check"></i> Güncelle</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

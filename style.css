@@ -1,0 +1,451 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Daha Canlı Glassmorphism Renkleri */
+    --gold: #fbc531;
+    --gold-hover: #e1b12c;
+    --burgundy: #c23616;
+    --burgundy-light: #e84118;
+    --text-main: #ffffff;
+    --text-muted: #dcdde1;
+    
+    /* Camsı doku değişkenleri */
+    --glass-bg: rgba(25, 30, 50, 0.4); /* Şeffaf lacivert/mor taban */
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+body {
+    /* Kurumsal Parlement Mavisi Gradyan Arkaplan */
+    background: linear-gradient(135deg, #06112a 0%, #112652 50%, #030814 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .brand {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Glassmorphism Arka Plan Baloncukları (Bloblar) */
+.glass-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: 0.4;
+    border-radius: 50%;
+    animation: drift 20s infinite alternate;
+}
+.blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #1d4ed8; } /* Mavi */
+.blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #1e3a8a; } /* Koyu Mavi */
+.blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #3b82f6; } /* Açık Mavi */
+
+@keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* Flue Enstrüman İkonları */
+.flue-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.04);
+    z-index: 0;
+    filter: blur(2px); /* Ekstra flu etki */
+}
+
+/* Sayfa İçi İçerik - Z-indeks düzeni */
+.container, .admin-top-bar, .modal-content {
+    position: relative;
+    z-index: 10;
+}
+
+.admin-top-bar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100; /* En üstte duracak */
+}
+
+.btn-outline-glass {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.btn-outline-glass:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    margin-top: 40px; /* Başkan girişi için boşluk */
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    background: transparent;
+}
+
+.header-content {
+    text-align: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    padding: 20px 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.logo-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(251, 197, 49, 0.5));
+}
+
+header h1 {
+    color: var(--gold);
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-top: 5px;
+}
+
+/* Paneller ve Glassmorphism Uygulaması */
+.control-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--glass-shadow);
+}
+
+.panel h2 {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buton ve Girdiler */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary { background-color: var(--gold); color: #1e272e; }
+.btn-primary:hover { background-color: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(251, 197, 49, 0.4); }
+
+.btn-success { background-color: #44bd32; color: white; }
+.btn-success:hover { background-color: #4cd137; }
+
+.btn-danger { background-color: var(--burgundy); color: white; }
+.btn-danger:hover { background-color: var(--burgundy-light); }
+
+.btn-excel { background-color: #10ac84; color: white; }
+.btn-excel:hover { background-color: #1dd1a1; box-shadow: 0 4px 15px rgba(29, 209, 161, 0.4); }
+
+.btn-print { background-color: #576574; color: white; }
+.btn-print:hover { background-color: #8395a7; box-shadow: 0 4px 15px rgba(131, 149, 167, 0.4); }
+
+.btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 10px 15px; }
+.btn-outline:hover { background: var(--gold); color: #1e272e; }
+
+.btn-block { width: 100%; justify-content: center; padding: 14px; font-size: 1.1rem; }
+
+input, select {
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+select {
+    appearance: none;
+    cursor: pointer;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(251, 197, 49, 0.3);
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Dışa Aktarma Aksiyonları */
+.export-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Tablo Stilleri (Camsı) */
+.table-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: var(--glass-shadow);
+}
+
+.koro-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.koro-table th {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--gold);
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--glass-border);
+    letter-spacing: 0.5px;
+}
+
+.koro-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08); /* Çizgiler biraz daha net */
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.koro-table tbody tr:hover td {
+    background: rgba(255,255,255,0.05); /* Hover efekti tüm satıra yansısın */
+}
+
+/* Sol Kolon "A" için birleşik hücre (rowspan) vurgusu */
+.koro-table td[rowspan] {
+    border-right: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0, 0, 0, 0.15); /* İsim kolonu hafif daha koyu/vurgulu */
+}
+
+.koro-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+/* Modallar */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #2f3640;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(30px);
+    width: 450px;
+    max-width: 90%;
+    padding: 35px;
+    border-radius: 20px;
+    position: relative;
+    transform: translateY(30px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: none; border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.close-btn:hover { color: var(--gold); transform: rotate(90deg); }
+
+.modal-content h2 {
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+/* Footer ve İmza */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.brand {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--gold), #ffffff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ----------- YAZDIRMA (PRINT) STİLLERİ ----------- */
+@media print {
+    * {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        text-shadow: none !important;
+        color: black !important;
+        background-color: transparent !important;
+    }
+    
+    body, html { 
+        background: white !important; 
+    }
+
+    .glass-bg, .control-panels, .admin-top-bar, .export-actions, .modal-overlay, footer { 
+        display: none !important; 
+    }
+
+    .container {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        margin-top: 0 !important;
+    }
+
+    header { margin-bottom: 20px; }
+    .header-content {
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        text-align: center;
+    }
+    
+    .logo-icon { display: none !important; }
+
+    .table-container { 
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+    
+    .koro-table { 
+        border: 1px solid #000 !important; 
+        width: 100% !important;
+        min-width: auto !important;
+        max-width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        word-wrap: break-word !important;
+    }
+    .koro-table th { 
+        background: #f2f2f2 !important; 
+        border: 1px solid #000 !important; 
+        color: black !important;
+    }
+    .koro-table td { 
+        border: 1px solid #000 !important; 
+        color: black !important;
+    }
+    .koro-table td[rowspan] {
+        border-right: 1px solid #000 !important;
+        background: transparent !important;
+    }
+
+    /* İşlemler kolonu kalkmalı */
+    #col-actions-th, .action-td { 
+        display: none !important; 
+    }
+}
